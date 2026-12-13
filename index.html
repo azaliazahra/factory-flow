@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6fdfc0">
+  <meta name="description" content="Factory Flow — a cute browser puzzle game about connecting production lines, machines and products.">
+  <title>Factory Flow — Connect the Process, Complete the Production!</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true">
+    <span class="bg-blob bg-blob--mint"></span>
+    <span class="bg-blob bg-blob--sky"></span>
+    <span class="bg-blob bg-blob--lav"></span>
+  </div>
+
+  <main id="app" class="app-shell">
+    <!-- ============================================================ -->
+    <!-- MAIN MENU                                                    -->
+    <!-- ============================================================ -->
+    <section id="screen-menu" class="screen screen--menu is-active" data-screen="menu" aria-labelledby="menu-title">
+      <div class="menu-wrap">
+        <div class="menu-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Food Processing Puzzle</span>
+          <h1 id="menu-title">Factory <span class="grad">Flow</span></h1>
+          <p class="tagline">Connect the Process,<br><strong>Complete the Production!</strong></p>
+
+          <div class="menu-actions">
+            <button type="button" id="btn-continue" class="btn btn-primary btn-xl" hidden>Continue</button>
+            <button type="button" id="btn-play" class="btn btn-primary btn-xl">Play</button>
+            <button type="button" id="btn-howto" class="btn btn-soft">How to Play</button>
+            <button type="button" id="btn-menu-settings" class="btn btn-ghost">⚙ Settings</button>
+          </div>
+
+          <div id="menu-stats" class="menu-stats" aria-live="polite"></div>
+        </div>
+
+        <div class="menu-art" aria-hidden="true">
+          <svg class="factory-art" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="artBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eafff8"/>
+                <stop offset="1" stop-color="#eef8ff"/>
+              </linearGradient>
+              <linearGradient id="artPipe" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#6fdfc0"/>
+                <stop offset="1" stop-color="#76c9f7"/>
+              </linearGradient>
+              <linearGradient id="artMachineOne" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf8"/>
+                <stop offset="1" stop-color="#f1ecff"/>
+              </linearGradient>
+              <linearGradient id="artMachineTwo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffdf8"/>
+                <stop offset="1" stop-color="#fff3d6"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="280" cy="394" rx="214" ry="24" fill="#dff7ee" opacity="0.9"/>
+            <rect x="42" y="82" width="476" height="306" rx="58" fill="url(#artBg)" stroke="#e3f2ea" stroke-width="3"/>
+
+            <!-- floating ingredients -->
+            <g class="art-float">
+              <circle cx="76" cy="78" r="29" fill="#ffe7a8"/>
+              <text x="76" y="90" text-anchor="middle" font-size="34" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🍓</text>
+            </g>
+            <g class="art-float art-float--b">
+              <circle cx="492" cy="106" r="25" fill="#e7dcff"/>
+              <text x="492" y="117" text-anchor="middle" font-size="30" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🍋</text>
+            </g>
+            <g class="art-float art-float--c">
+              <circle cx="466" cy="64" r="16" fill="#d8fff3"/>
+              <text x="466" y="71" text-anchor="middle" font-size="19" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🍃</text>
+            </g>
+
+            <!-- conveyor -->
+            <rect x="84" y="332" width="392" height="24" rx="12" fill="#f0e7d9"/>
+            <rect x="96" y="338" width="368" height="5" rx="3" fill="#e4d8c6"/>
+            <g fill="#cbbda8">
+              <circle class="conveyor-dot" cx="118" cy="356" r="5"/>
+              <circle class="conveyor-dot conveyor-dot--b" cx="162" cy="356" r="5"/>
+              <circle class="conveyor-dot conveyor-dot--c" cx="206" cy="356" r="5"/>
+              <circle class="conveyor-dot conveyor-dot--d" cx="250" cy="356" r="5"/>
+              <circle class="conveyor-dot" cx="294" cy="356" r="5"/>
+              <circle class="conveyor-dot conveyor-dot--b" cx="338" cy="356" r="5"/>
+              <circle class="conveyor-dot conveyor-dot--c" cx="382" cy="356" r="5"/>
+              <circle class="conveyor-dot conveyor-dot--d" cx="426" cy="356" r="5"/>
+            </g>
+
+            <!-- decorative pipe run -->
+            <path d="M104 304 H182 V216 H258 V304 H334 V216 H410 V304 H458"
+                  fill="none" stroke="#2f9f86" stroke-opacity="0.2" stroke-width="32"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M104 304 H182 V216 H258 V304 H334 V216 H410 V304 H458"
+                  fill="none" stroke="url(#artPipe)" stroke-width="22"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M104 304 H182 V216 H258 V304 H334 V216 H410 V304 H458"
+                  fill="none" stroke="#dcfff6" stroke-width="5"
+                  stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+            <!-- valves -->
+            <g fill="#2f9f86" stroke="#eafff9" stroke-width="3">
+              <circle cx="142" cy="304" r="9"/>
+              <circle cx="258" cy="304" r="9"/>
+              <circle cx="410" cy="304" r="9"/>
+            </g>
+
+            <!-- start crate -->
+            <g>
+              <rect x="62" y="244" width="88" height="88" rx="24" fill="#d8fff3" stroke="#6fdfc0" stroke-width="3"/>
+              <rect x="76" y="258" width="60" height="60" rx="17" fill="#ffffff" opacity="0.8"/>
+              <text x="106" y="300" text-anchor="middle" font-size="37" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🍎</text>
+              <text x="106" y="323" text-anchor="middle" font-size="9" font-weight="800" fill="#14705e" font-family="Segoe UI, sans-serif">RAW</text>
+            </g>
+
+            <!-- machine one -->
+            <g class="art-machine">
+              <rect x="150" y="128" width="116" height="118" rx="30" fill="url(#artMachineOne)" stroke="#d8c9ff" stroke-width="3"/>
+              <circle cx="208" cy="181" r="34" fill="#f4efff"/>
+              <text x="208" y="194" text-anchor="middle" font-size="38" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🍊</text>
+              <circle cx="169" cy="146" r="12" fill="#8568d6"/>
+              <text x="169" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Segoe UI, sans-serif">1</text>
+              <rect x="175" y="220" width="66" height="9" rx="4.5" fill="#d8c9ff"/>
+            </g>
+
+            <!-- machine two -->
+            <g class="art-machine">
+              <rect x="296" y="128" width="116" height="118" rx="30" fill="url(#artMachineTwo)" stroke="#ffe3a0" stroke-width="3"/>
+              <circle cx="354" cy="181" r="34" fill="#fff8df"/>
+              <text x="354" y="194" text-anchor="middle" font-size="38" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🧴</text>
+              <circle cx="315" cy="146" r="12" fill="#df9e2f"/>
+              <text x="315" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Segoe UI, sans-serif">2</text>
+              <rect x="321" y="220" width="66" height="9" rx="4.5" fill="#ffe3a0"/>
+            </g>
+
+            <!-- finish product -->
+            <g>
+              <rect x="416" y="244" width="88" height="88" rx="24" fill="#ffe5e9" stroke="#ff8c9a" stroke-width="3"/>
+              <rect x="430" y="258" width="60" height="60" rx="17" fill="#ffffff" opacity="0.82"/>
+              <text x="460" y="300" text-anchor="middle" font-size="35" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">🧃</text>
+              <text x="460" y="323" text-anchor="middle" font-size="9" font-weight="800" fill="#8e3040" font-family="Segoe UI, sans-serif">DONE</text>
+            </g>
+
+            <!-- sparkles -->
+            <g fill="#ffe38a">
+              <path d="M124 158 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" opacity="0.9"/>
+              <path d="M430 180 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" opacity="0.8"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="menu-foot">Built with HTML, CSS &amp; vanilla JavaScript · Progress is saved locally in your browser</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LEVEL SELECT                                                 -->
+    <!-- ============================================================ -->
+    <section id="screen-levels" class="screen screen--levels" data-screen="levels" aria-labelledby="levels-title">
+      <div class="page-head">
+        <button type="button" id="btn-levels-back" class="btn-icon" aria-label="Back to main menu">←</button>
+        <div class="heading">
+          <span class="eyebrow">Production Floor</span>
+          <h2 id="levels-title">Choose a Line</h2>
+        </div>
+        <div class="head-spacer"></div>
+        <div id="levels-progress" class="progress-chip" aria-live="polite">★ 0 / 18</div>
+        <button type="button" id="btn-levels-settings" class="btn-icon" aria-label="Settings">⚙</button>
+      </div>
+
+      <div id="level-grid" class="level-grid"></div>
+      <p class="levels-note">Complete a line to unlock the next one. Replay any finished line to improve your stars and best score.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- GAME                                                         -->
+    <!-- ============================================================ -->
+    <section id="screen-game" class="screen screen--game" data-screen="game" aria-labelledby="game-level-name">
+      <div class="game-topbar">
+        <button type="button" id="btn-game-back" class="btn-icon" aria-label="Back to level select">←</button>
+        <div class="game-heading">
+          <span id="game-level-kicker" class="eyebrow">Line 01</span>
+          <h2 id="game-level-name">First Production</h2>
+        </div>
+        <div class="game-top-actions">
+          <span id="game-stars" class="mini-stars" aria-hidden="true"></span>
+          <button type="button" id="btn-game-settings" class="btn-icon" aria-label="Settings">⚙</button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <aside class="panel panel--objective" aria-labelledby="objective-title">
+          <div id="objective-title" class="panel-title">Line Brief</div>
+          <p id="game-story" class="panel-copy"></p>
+          <div id="game-machine-route" class="machine-route"></div>
+          <div class="objective-tags">
+            <span class="tag tag--mint">Par <strong id="objective-par">4</strong></span>
+            <span id="objective-limit-tag" class="tag tag--coral" hidden>Limit <strong id="objective-limit">23</strong></span>
+            <span class="tag tag--sky">No leaks</span>
+          </div>
+        </aside>
+
+        <div class="board-stage">
+          <div id="board" class="board" role="group" aria-label="Factory puzzle board"></div>
+          <div id="board-banner" class="board-banner" role="status" aria-live="polite"></div>
+        </div>
+
+        <aside class="panel panel--hud" aria-label="Level status">
+          <div class="hud-grid">
+            <div class="stat" id="stat-moves">
+              <span class="stat-label">Moves</span>
+              <strong id="hud-moves">0</strong>
+              <span id="hud-moves-sub" class="stat-sub">rotations</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Target</span>
+              <strong id="hud-target">4</strong>
+              <span class="stat-sub">rotations</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Hints</span>
+              <strong id="hud-hints">0</strong>
+              <span class="stat-sub">−10 pts each</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">If correct</span>
+              <strong id="hud-score">150</strong>
+              <span class="stat-sub">score</span>
+            </div>
+          </div>
+
+          <div id="hud-progress-wrap" class="hud-progress" hidden>
+            <div class="hud-progress-track"><span id="hud-progress"></span></div>
+            <span id="hud-progress-label">0 / 23 moves</span>
+          </div>
+
+          <div id="hud-alert" class="hud-alert" hidden></div>
+
+          <div class="hud-actions">
+            <button type="button" id="btn-hint" class="btn btn-soft">💡 Hint</button>
+            <button type="button" id="btn-reset" class="btn btn-ghost">↺ Reset</button>
+          </div>
+          <button type="button" id="btn-start" class="btn btn-primary btn-production">▶ Start Production</button>
+          <p id="hud-tip" class="hud-tip">Rotate pipes until the line is leak-free and every machine is visited in order.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root" class="modal-root"></div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
