@@ -1,0 +1,50 @@
+/* Factory Flow — design tokens */
+:root {
+  --mint: #6fdfc0;
+  --mint-soft: #e7fbf4;
+  --mint-deep: #26a98a;
+  --mint-ink: #14705e;
+
+  --sky: #76c9f7;
+  --sky-soft: #e8f6ff;
+  --sky-deep: #2d9ed7;
+
+  --yellow: #ffe38a;
+  --yellow-soft: #fff8d9;
+  --yellow-deep: #e6b93c;
+
+  --coral: #ff8c9a;
+  --coral-soft: #ffe9ec;
+  --coral-deep: #df5c70;
+
+  --lavender: #c9b6ff;
+  --lavender-soft: #f2edff;
+  --lavender-deep: #8568d6;
+
+  --ink: #203346;
+  --ink-2: #344b62;
+  --ink-soft: #667a8f;
+  --cream: #fffaf1;
+  --paper: #ffffff;
+  --line: #e9e2d7;
+  --line-strong: #d9d0c2;
+
+  --pipe: #61d2b7;
+  --pipe-deep: #2f9f86;
+  --pipe-shine: #d6fff4;
+
+  --shadow-sm: 0 3px 0 rgba(32, 51, 70, 0.07), 0 8px 18px rgba(32, 51, 70, 0.06);
+  --shadow-md: 0 18px 38px rgba(32, 51, 70, 0.1);
+  --shadow-lg: 0 30px 70px rgba(32, 51, 70, 0.16);
+
+  --radius-xl: 34px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --font: "Segoe UI", "Trebuchet MS", ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", ui-rounded, system-ui, sans-serif;
+
+  --board-max: 620px;
+  --tap: 46px;
+}
